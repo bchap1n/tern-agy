@@ -314,6 +314,8 @@ func (a *App) ensureConnectedAndLoad(ctx context.Context, targetSessionID string
 	sessEpoch := a.sessionEpoch
 	a.sessionID = targetSessionID
 	a.lastSessionID = ""
+	a.urgentPrompt = nil
+	a.urgentCancelDone = nil
 	a.swarm.Reset()
 	a.swarm.SyncFromDiskWithWorkspace(targetSessionID, a.opts.HomeDir, a.opts.BrainRoots, a.cwd)
 	a.mu.Unlock()
@@ -1182,6 +1184,8 @@ func (a *App) ResetToNewSession() {
 	a.contextWindow = 0
 	a.compactedPendingUsage = false
 	a.queue = nil
+	a.urgentPrompt = nil
+	a.urgentCancelDone = nil
 	a.pendingImages = nil
 	a.localCmdCancel = nil
 	a.running = false
